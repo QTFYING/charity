@@ -5,14 +5,14 @@
     "": {
       "name": "elysiajs",
       "devDependencies": {
-        "@types/bun": "latest",
+        "@types/bun": "^1.3.6",
       },
       "peerDependencies": {
         "typescript": "^5",
       },
     },
     "packages/backend": {
-      "name": "backend",
+      "name": "@app/backend",
       "dependencies": {
         "elysia": "^1.4.22",
       },
@@ -27,6 +27,7 @@
       "name": "frontend",
       "version": "0.0.0",
       "dependencies": {
+        "@types/bun": "^1.3.6",
         "vue": "^3.5.24",
       },
       "devDependencies": {
@@ -40,6 +41,8 @@
     },
   },
   "packages": {
+    "@app/backend": ["@app/backend@workspace:packages/backend"],
+
     "@babel/helper-string-parser": ["@babel/helper-string-parser@7.27.1", "", {}, "sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA=="],
 
     "@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.28.5", "", {}, "sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q=="],
@@ -137,8 +140,6 @@
     "@vue/tsconfig": ["@vue/tsconfig@0.8.1", "", { "peerDependencies": { "typescript": "5.x", "vue": "^3.4.0" }, "optionalPeers": ["typescript", "vue"] }, "sha512-aK7feIWPXFSUhsCP9PFqPyFOcz4ENkb8hZ2pneL6m2UjCkccvaOhC/5KCKluuBufvp2KzkbdA2W2pk20vLzu3g=="],
 
     "alien-signals": ["alien-signals@3.1.2", "", {}, "sha512-d9dYqZTS90WLiU0I5c6DHj/HcKkF8ZyGN3G5x8wSbslulz70KOxaqCT0hQCo9KOyhVqzqGojvNdJXoTumZOtcw=="],
-
-    "backend": ["backend@workspace:packages/backend"],
 
     "bun-types": ["bun-types@1.3.6", "", { "dependencies": { "@types/node": "*" } }, "sha512-OlFwHcnNV99r//9v5IIOgQ9Uk37gZqrNMCcqEaExdkVq3Avwqok1bJFmvGMCkCE0FqzdY8VMOZpfpR3lwI+CsQ=="],
 
