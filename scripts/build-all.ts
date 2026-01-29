@@ -21,17 +21,17 @@ const buildResults = await Promise.all(
       await $`echo "Building ${pkg}..."`;
       // 实际场景可能是: await $`cd packages/${pkg} && bun run build`;
       return { package: pkg, status: "success" };
-    } catch (e) {
+    } catch {
       return { package: pkg, status: "failed" };
     }
-  })
+  }),
 );
 
 // 4. 写入报告
 const report = {
   timestamp: Date.now(),
   duration: performance.now() - start,
-  results: buildResults
+  results: buildResults,
 };
 
 await Bun.write("dist/build-report.json", JSON.stringify(report, null, 2));

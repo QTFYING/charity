@@ -20,10 +20,19 @@ db.run(`
 
 // 4. 高性能写入：预编译语句 (Prepared Statement)
 // 编译 SQL 只需要一次，后续执行只需填充参数。防止 SQL 注入 + 提升速度。
-const insertLog = db.prepare("INSERT INTO usage_logs (path, duration, created_at) VALUES ($path, $duration, $created_at)");
+const insertLog = db.prepare(
+  "INSERT INTO usage_logs (path, duration, created_at) VALUES ($path, $duration, $created_at)",
+);
 
 // 5. 批量事务 (Transaction)
 // 将多次写入合并为一次磁盘 IO
+export interface Log {
+  $path: string;
+  $duration: number;
+  $created_at: number;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const batchInsert = db.transaction((logs: any[]) => {
   for (const log of logs) {
     insertLog.run(log);

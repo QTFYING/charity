@@ -32,10 +32,14 @@ const server = Bun.serve({
         // await s3.file(filename).write(file) ⬅️  如果是 S3，就是
 
         // 3. 写入 SQLite 元数据
-        insertLog.run({ $path: filename, $duration: 0, $created_at: Date.now() });
+        insertLog.run({
+          $path: filename,
+          $duration: 0,
+          $created_at: Date.now(),
+        });
 
         return Response.json({ status: "success", path: filename });
-      } catch (error) {
+      } catch {
         return new Response("Upload failed", { status: 500 });
       }
     }

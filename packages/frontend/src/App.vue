@@ -10,7 +10,7 @@ const loginResult = ref('');
 async function ping() {
   const { data: res, error } = await client.get();
   if (error) {
-    data.value = error.value as any;
+    data.value = `${error.value}`;
   } else {
     data.value = res;
   }
