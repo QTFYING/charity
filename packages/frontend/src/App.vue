@@ -1,30 +1,86 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { ref } from 'vue';
+import { client } from './client';
+
+const data = ref<string>('');
+const username = ref('');
+const password = ref('');
+const loginResult = ref('');
+
+async function ping() {
+  const { data: res, error } = await client.get();
+  if (error) {
+    data.value = error.value as any;
+  } else {
+    data.value = res;
+  }
+}
+
+async function signIn() {
+  const { data, error } = await client['sign-in'].post({
+    username: username.value,
+    password: password.value
+  });
+
+  if (error) {
+    loginResult.value = `Error: ${JSON.stringify(error.value)}`;
+  } else {
+    loginResult.value = `Success: ${JSON.stringify(data)}`;
+  }
+}
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="container">
+    <h1>Elysia Eden Demo</h1>
+
+    <div class="section">
+      <h2>1. Simple GET</h2>
+      <button @click="ping">Ping Server</button>
+      <pre v-if="data">{{ data }}</pre>
+    </div>
+
+    <div class="section">
+      <h2>2. Type-safe POST</h2>
+      <div class="form">
+        <input v-model="username" placeholder="Username" />
+        <input v-model="password" type="password" placeholder="Password" />
+        <button @click="signIn">Sign In</button>
+      </div>
+      <pre v-if="loginResult">{{ loginResult }}</pre>
+    </div>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: sans-serif;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+
+.section {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  flex-direction: column;
+}
+
+input,
+button {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+pre {
+  background: #f4f4f4;
+  padding: 0.5rem;
+  border-radius: 4px;
 }
 </style>
