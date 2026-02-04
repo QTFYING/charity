@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "@charity/web",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -19,7 +19,7 @@
     "typescript": "~5.9.3",
     "vite": "npm:rolldown-vite@7.2.5",
     "vue-tsc": "^3.1.4",
-    "@app/backend": "workspace:*"
+    "@charity/api": "workspace:*"
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.2.5"

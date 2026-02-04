@@ -5,8 +5,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev:frontend": "bun --filter frontend dev",
-    "dev:backend": "bun --filter @app/backend dev",
+    "dev:web": "bun --filter @charity/web dev",
+    "dev:api": "bun --filter @charity/api dev",
     "dev": "bun --filter '*' dev",
     "lint": "eslint .",
     "format": "prettier --write ."
@@ -25,6 +25,7 @@
     "typescript": "^5.9.3"
   },
   "workspaces": [
+    "apps/*",
     "packages/*"
   ],
   "dependencies": {
