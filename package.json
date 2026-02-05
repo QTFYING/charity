@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "dev:web": "bun --filter @charity/web dev",
+    "dev:h5": "bun --filter @charity/h5 dev",
     "dev:api": "bun --filter @charity/api dev",
     "dev": "bun --filter '*' dev",
     "lint": "eslint .",
