@@ -11,7 +11,13 @@ const app = new Elysia()
   )
   .get("/", () => "Hello World")
 
-  .listen(Bun.env.PORT || 3000);
+  .listen({
+    port: Bun.env.PORT || 3000,
+    tls: {
+      cert: await Bun.file("certs/localhost.pem").text(),
+      key: await Bun.file("certs/localhost-key.pem").text(),
+    },
+  });
 
 console.log(`🦊 Elysia is running at ${app.server?.url}`);
 
